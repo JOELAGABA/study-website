@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Joel's 5.0 GPA Crusher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top">
+          <h1>Operation 5.0: Feynman-Goggins Mode</h1>
+          <div class="header-actions">
+            <input id="search-input" class="search" type="search" placeholder="Search days, modules, courses…" />
+          </div>
+        </div>
+        <div class="countdown" id="countdown">Loading countdown…</div>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Top-level Tabs using CSS-only radios -->
+      <section class="tabs">
+        <input type="radio" name="tabs" id="tab-dashboard" checked>
+        <label for="tab-dashboard">Dashboard</label>
+
+        <input type="radio" name="tabs" id="tab-daily">
+        <label for="tab-daily">Daily Plan</label>
+
+        <input type="radio" name="tabs" id="tab-progress">
+        <label for="tab-progress">Progress Tracker</label>
+
+        <input type="radio" name="tabs" id="tab-courses">
+        <label for="tab-courses">Courses</label>
+
+        <input type="radio" name="tabs" id="tab-resources">
+        <label for="tab-resources">Resources & Motivation</label>
+
+        <div class="tab-content" id="content-dashboard">
+          <section class="dashboard">
+            <div class="grid two">
+              <div class="card">
+                <h2 id="current-day-title">Day —</h2>
+                <div id="today-date" class="subtle"></div>
+                <div class="quote" id="quote"></div>
+                <div class="actions">
+                  <button id="reset-btn" class="btn danger">Reset Progress</button>
+                  <button id="export-btn" class="btn">Export Notes JSON</button>
+                </div>
+              </div>
+              <div class="card">
+                <h2>Overall Progress</h2>
+                <div class="progress">
+                  <div class="progress-bar"><span id="overall-progress" style="width:0%"></span></div>
+                  <div class="progress-text" id="overall-progress-text">0%</div>
+                </div>
+                <div id="weekly-summary" class="subtle" style="margin-top:8px"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Today's Blocks</h2>
+              <div id="today-blocks" class="blocks"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-content" id="content-daily">
+          <section class="daily-plan">
+            <div class="plan-header">
+              <h2>45-Day Plan</h2>
+              <div class="legend">
+                <span class="pill">Block 1: 6:00–12:00 New/Understand</span>
+                <span class="pill">Block 2: 13:00–19:00 Apply</span>
+                <span class="pill">Block 3: 21:30–02:00 Review</span>
+              </div>
+            </div>
+            <div id="days-grid" class="days-grid"></div>
+          </section>
+        </div>
+
+        <div class="tab-content" id="content-progress">
+          <section class="progress-tracker">
+            <div class="grid two">
+              <div class="card">
+                <h2>Weekly Milestones</h2>
+                <div id="weekly-milestones" class="milestones"></div>
+              </div>
+              <div class="card">
+                <h2>Course Progress</h2>
+                <div id="course-circles" class="circles"></div>
+              </div>
+            </div>
+            <div class="card">
+              <h2>Daily Notes & Reflection</h2>
+              <div class="notes-wrap">
+                <select id="notes-day-select"></select>
+                <textarea id="daily-notes" rows="6" placeholder="What did I learn? What will I improve tomorrow?"></textarea>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-content" id="content-courses">
+          <section class="courses">
+            <div class="inner-tabs">
+              <input type="radio" name="course-tabs" id="course-embedded" checked>
+              <label for="course-embedded">Embedded Systems (CSC 2118)</label>
+
+              <input type="radio" name="course-tabs" id="course-discrete">
+              <label for="course-discrete">Discrete Math (CSC 2105)</label>
+
+              <input type="radio" name="course-tabs" id="course-ai">
+              <label for="course-ai">AI (CSC 2114)</label>
+
+              <input type="radio" name="course-tabs" id="course-dbms">
+              <label for="course-dbms">DBMS (CSC 2107)</label>
+
+              <input type="radio" name="course-tabs" id="course-networks">
+              <label for="course-networks">Computer Networks (BSE 2106)</label>
+
+              <div class="course-content" id="course-embedded-content"></div>
+              <div class="course-content" id="course-discrete-content"></div>
+              <div class="course-content" id="course-ai-content"></div>
+              <div class="course-content" id="course-dbms-content"></div>
+              <div class="course-content" id="course-networks-content"></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-content" id="content-resources">
+          <section class="resources">
+            <div class="grid two">
+              <div class="card">
+                <h2>Resources</h2>
+                <ul id="resources-list" class="list"></ul>
+                <p class="small" style="margin-top:8px">Tip: Use search to find specific modules or days quickly.</p>
+              </div>
+              <div class="card">
+                <h2>Motivation</h2>
+                <ul class="list">
+                  <li>Push one more problem.</li>
+                  <li>Win the hour. Then the next.</li>
+                  <li>Small wins compound. Stay consistent.</li>
+                  <li>Sleep, hydrate, fuel. Discipline over motivation.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Made for Joel — Stay hard.</small>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+  </html>
+
+
